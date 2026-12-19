@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  #slider {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-align: center;
+    text-shadow: 
+      -2px -2px 0 #000,  
+       2px -2px 0 #000,
+      -2px  2px 0 #000,
+       2px  2px 0 #000,
+       0px  4px 10px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+  }
+
+  #slider.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div id="slider"></div>
+
+<script>
+  const slides = [
+    "✧ офф стрима = 3к &nbsp;&nbsp; ✧ 1на1 = 500р",
+    "✧ добавить в ДР = любой донат &nbsp;&nbsp; ✧ подписка в ТТ = 100р",
+    "✧ передать привет = любой донат &nbsp;&nbsp; ✧ +1 час к стриму = 1к",
+    "✧ сказать норм голосом = 2222р"
+  ];
+
+  let current = 0;
+  const el = document.getElementById("slider");
+
+  function showNext() {
+    el.classList.remove("show");
+    setTimeout(() => {
+      el.innerHTML = slides[current];
+      el.classList.add("show");
+      current = (current + 1) % slides.length;
+    }, 1500);
+  }
+
+  el.innerHTML = slides[0];
+  setTimeout(() => el.classList.add("show"), 100);
+  current = 1;
+  setInterval(showNext, 5500);
+</script>
+
+</body>
+</html>
